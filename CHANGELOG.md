@@ -1,5 +1,22 @@
 # Changelog
 
+## v1.0.4 — 2026-12-04 (final manuscript and thesis)
+
+### Added
+- `scripts/12_lst_suhii_by_lcz_and_trajectories.py` — LST and SUHII by class on the final LCZ maps
+  (Tables 2–3; all valid 30 m pixels for 2014 and 2024, the 65,535 sample points for 2018), hybrid
+  subclass statistics (Table A.12) and ΔLST by mapped trajectory with Kruskal–Wallis (Table A.13,
+  Fig. 10a).
+- `scripts/figures/` — Fig. 4 (CHVI framework), Fig. 12 / A.1 (SUHII maps), Fig. 16 and Fig. A.3c–d.
+- `results/revision_2026-12/Table2_3_LST_SUHII_final_LCZ.csv`, `TableA12_final_LCZ.csv`,
+  `TableA13_final_LCZ.csv`.
+
+### Fixed
+- Tables 2–3 and A.12 previously came from an earlier, unfiltered classification; they now use the
+  final LCZ maps (LCZ D reference: 33.48, 45.46 and 37.32 °C).
+- Table A.13 included 952 sample points with missing LST (value 0); they are now excluded
+  (N = 64,583; Kruskal–Wallis H = 3484.10).
+
 ## v1.0.3 — 2026-12-03 (manuscript revision, reviewer points 3–4)
 
 ### Added

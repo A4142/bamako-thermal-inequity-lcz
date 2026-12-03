@@ -10,6 +10,6 @@ authors:
     affiliation: "School of Civil Engineering and Architecture, Wuhan University of Technology"
 repository-code: "https://github.com/A4142/bamako-thermal-inequity-lcz"
 license: MIT
-version: "1.0.3"
-date-released: "2026-12-03"
+version: "1.0.4"
+date-released: "2026-12-04"
 keywords: ["local climate zones", "land surface temperature", "heat vulnerability", "DHS", "Bamako"]

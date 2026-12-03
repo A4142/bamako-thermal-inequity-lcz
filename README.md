@@ -18,7 +18,7 @@ scripts/                       analysis scripts, numbered in run order
   03_xgboost_shap_spatial.py   XGBoost–SHAP (original version)
   03b_xgboost_shap_validated.py    validated XGBoost–SHAP: random and spatial-block CV (Fig. 14, Table A.6)
   04_mgwr_pipeline_moran_fixed.py  MGWR with corrected residual Moran's I (Fig. 13, Tables A.8–A.10)
-  05_lcz_trajectory_drivers.py LCZ trajectory categories and ΔLST (Fig. 10a, Tables A.13–A.14)
+  05_lcz_trajectory_drivers.py LCZ trajectory drivers (original version; Table A.13 now from script 12)
   06_chvi_500m_bootstrap_buffer_sensitivity.py  CHVI by LCZ: bootstrap CIs, weights, buffers (Table A.7)
   07_fig_A2_chvi_robustness.py     Fig. A.2
   08_fig_A5_buffer_sensitivity.py  Fig. A.5
@@ -26,6 +26,9 @@ scripts/                       analysis scripts, numbered in run order
   10_lcz_common_grid_filter_transitions.py  common grid, majority filter, boundary cleaning,
                                class areas and full-raster transition matrices (Fig. 10b–d, Tables A.5, A.15)
   11_svi_tsi_chvi_surfaces.py  interpolated SVI / TSI / CHVI GeoTIFFs (Fig. 16, Fig. A.3c–d)
+  12_lst_suhii_by_lcz_and_trajectories.py  LST and SUHII by final LCZ (Tables 2–3), hybrid subclasses
+                               (Table A.12), ΔLST by trajectory and Kruskal–Wallis (Table A.13, Fig. 10a)
+  figures/                     map and diagram scripts: Fig. 4, Fig. 12 / A.1 (SUHII), Fig. 16, Fig. A.3c–d
   legacy/                      superseded versions kept for traceability
 results/
   revision_2026-12/            derived tables cited in the manuscript
@@ -44,13 +47,15 @@ pip install -r requirements.txt
 
 Input paths are read from two environment variables (defaults in brackets):
 `BAMAKO_DATA` — input data folder [`data/`]; `BAMAKO_OUT` — output folder [`outputs/`].
-Scripts 03b, 10 and 11 take their paths as command-line arguments (see each file header):
+Scripts 03b, 10, 11 and 12 take their paths as command-line arguments (see each file header):
 
 ```bash
 python scripts/10_lcz_common_grid_filter_transitions.py data/lcz results/lcz
 python scripts/11_svi_tsi_chvi_surfaces.py data/Cluster_Vulnerability_Results.csv \
        data/Cluster_Vulnerability_Results_2024.csv \
        results/lcz/Bamako_LCZ_2014_final_r5_bclean_commongrid.tif results/rasters
+python scripts/12_lst_suhii_by_lcz_and_trajectories.py results/rasters data/lst data/Rands.xls \
+       results/revision_2026-12
 ```
 
 Scripts 06–09 are run from the folder that holds the two DHS cluster tables.
