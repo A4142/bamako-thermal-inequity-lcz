@@ -32,6 +32,11 @@ FIXES v3.2
 ================================================================================
 """
 
+import os as _os
+from pathlib import Path as _Path
+DATA_DIR = _Path(_os.environ.get("BAMAKO_DATA", "data"))      # input data folder (not redistributed)
+OUT_DIR = _Path(_os.environ.get("BAMAKO_OUT", "outputs"))     # output folder
+
 import os
 import sys
 import warnings
@@ -65,8 +70,8 @@ warnings.filterwarnings("ignore", category=FutureWarning)
 # ==============================================================================
 CONFIG = {
     # --- Paths ---------------------------------------------------------------
-    "input_path": r"C:\Users\ADAMA KONATE\Downloads\Donnes\Rands.xls",
-    "output_dir": r"C:\Users\ADAMA KONATE\Downloads\Donnes\FINAL_PUBLICATION_SET_SCS",
+    "input_path": str(DATA_DIR / "Rands.xls"),
+    "output_dir": str(OUT_DIR / "FINAL_PUBLICATION_SET_SCS"),
 
     # --- Typography & export -------------------------------------------------
     "font_family": "serif",

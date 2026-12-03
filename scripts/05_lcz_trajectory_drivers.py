@@ -1,3 +1,8 @@
+import os as _os
+from pathlib import Path as _Path
+DATA_DIR = _Path(_os.environ.get("BAMAKO_DATA", "data"))      # input data folder (not redistributed)
+OUT_DIR = _Path(_os.environ.get("BAMAKO_OUT", "outputs"))     # output folder
+
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -9,8 +14,8 @@ from datetime import datetime
 # ==========================================
 # 1. CONFIGURATION & PUBLICATION STANDARDS
 # ==========================================
-file_path = r"C:\Users\ADAMA KONATE\Downloads\Donnes\Rands.xls"
-output_folder = r'C:\Users\ADAMA KONATE\Downloads\Donnes\Trajectory_Drivers_SCSQ1'
+file_path = str(DATA_DIR / "Rands.xls")
+output_folder = str(OUT_DIR / "Trajectory_Drivers_SCSQ1")
 
 if not os.path.exists(output_folder):
     os.makedirs(output_folder)

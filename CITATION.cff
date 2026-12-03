@@ -4,9 +4,12 @@ title: "Bamako Thermal Inequity — LCZ / LST / DHS Pipeline"
 authors:
   - family-names: "Konate"
     given-names: "Adama"
+    affiliation: "School of Civil Engineering and Architecture, Wuhan University of Technology"
   - family-names: "Zhou"
     given-names: "Xilin"
+    affiliation: "School of Civil Engineering and Architecture, Wuhan University of Technology"
 repository-code: "https://github.com/A4142/bamako-thermal-inequity-lcz"
 license: MIT
-version: "1.0.2"
+version: "1.0.3"
 date-released: "2026-12-03"
+keywords: ["local climate zones", "land surface temperature", "heat vulnerability", "DHS", "Bamako"]

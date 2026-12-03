@@ -11,6 +11,11 @@ Combined multi-year pipeline:
 ================================================================================
 """
 
+import os as _os
+from pathlib import Path as _Path
+DATA_DIR = _Path(_os.environ.get("BAMAKO_DATA", "data"))      # input data folder (not redistributed)
+OUT_DIR = _Path(_os.environ.get("BAMAKO_OUT", "outputs"))     # output folder
+
 import os
 import pandas as pd
 import geopandas as gpd
@@ -117,7 +122,7 @@ def bootstrap_mean_ci(values, n_boot, ci=95, rng=None):
 # =============================================================================
 # 1. CONFIGURATION (per-year paths & columns)
 # =============================================================================
-OUTPUT_DIR = r"C:\Users\ADAMA KONATE\Downloads\Donnes"
+OUTPUT_DIR = str(OUT_DIR)
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 BOUNDARY_SHP = r"D:\GCN_projet\New folder (3)\Bamako_Project\Limite_Bamako.shp"
@@ -135,19 +140,19 @@ rng = np.random.default_rng(RANDOM_STATE)
 
 YEAR_CONFIG = {
     2018: {
-        'excel_env':   r"C:\Users\ADAMA KONATE\Downloads\Donnes\Rands.xls",
-        'dhs_shp':     r"C:\Users\ADAMA KONATE\Downloads\MLGE7AFL\MLGE7AFL_Clip1_ExportFeature.shp",
-        'dhs_hr_dta':  r"C:\Users\ADAMA KONATE\Downloads\MLHR7AFL\MLHR7AFL.DTA",
-        'dhs_pr_dta':  r"C:\Users\ADAMA KONATE\Downloads\MLPR7AFL\MLPR7AFL.DTA",
+        'excel_env':   str(DATA_DIR / "Rands.xls"),
+        'dhs_shp':     str(DATA_DIR / "MLGE7AFL_Clip1_ExportFeature.shp"),
+        'dhs_hr_dta':  str(DATA_DIR / "MLHR7AFL.DTA"),
+        'dhs_pr_dta':  str(DATA_DIR / "MLPR7AFL.DTA"),
         'lst_col':     'LST_2018', 'ndvi_col': 'NDVI_2018', 'ndbi_col': 'NDBI_2018',
         'mndwi_col':   'MNDWI_2018', 'albedo_col': 'Albedo_2018', 'pd_col': 'PD_2018',
         'lcz_col':     'LCZ_2018', 'radius_suffix': '',
     },
     2024: {
-        'excel_env':   r"C:\Users\ADAMA KONATE\Downloads\Donnes\Rand.xls",
-        'dhs_shp':     r"C:\Users\ADAMA KONATE\Downloads\Donnes\MLGE8AFL_Clip1_ExportFeature.shp",
-        'dhs_hr_dta':  r"C:\Users\ADAMA KONATE\Downloads\Donnes\MLHR8AFL.dta",
-        'dhs_pr_dta':  r"C:\Users\ADAMA KONATE\Downloads\Donnes\MLPR8AFL.dta",
+        'excel_env':   str(DATA_DIR / "Rand.xls"),
+        'dhs_shp':     str(DATA_DIR / "MLGE8AFL_Clip1_ExportFeature.shp"),
+        'dhs_hr_dta':  str(DATA_DIR / "MLHR8AFL.dta"),
+        'dhs_pr_dta':  str(DATA_DIR / "MLPR8AFL.dta"),
         'lst_col':     'LST_2024', 'ndvi_col': 'NDVI_2024', 'ndbi_col': 'NDBI_2024',
         'mndwi_col':   'MNDWI_2024', 'albedo_col': 'Albedo_2024', 'pd_col': 'PD_2024',
         'lcz_col':     'LCZ_2024', 'radius_suffix': 'm',

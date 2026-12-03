@@ -1,0 +1,12 @@
+{
+  "title": "Bamako Thermal Inequity — LCZ / LST / DHS Pipeline",
+  "upload_type": "software",
+  "description": "Python pipeline and derived outputs for the multi-date analysis of Local Climate Zones, land surface temperature and DHS-based heat vulnerability (CHVI) in Bamako, Mali (2014, 2018, 2024). Release v1.0.3 adds reconciled LCZ areas and full-raster transition matrices, and correctly oriented SVI, TSI and CHVI surfaces. DHS microdata and cluster coordinates are not redistributed.",
+  "creators": [
+    {"name": "Konate, Adama", "affiliation": "Wuhan University of Technology"},
+    {"name": "Zhou, Xilin", "affiliation": "Wuhan University of Technology"}
+  ],
+  "license": "MIT",
+  "version": "1.0.3",
+  "keywords": ["local climate zones", "land surface temperature", "heat vulnerability", "DHS", "Bamako", "Mali"]
+}

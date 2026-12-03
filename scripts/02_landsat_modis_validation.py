@@ -18,6 +18,11 @@ Version : 1.0 (SCS-ready)
 ================================================================================
 """
 
+import os as _os
+from pathlib import Path as _Path
+DATA_DIR = _Path(_os.environ.get("BAMAKO_DATA", "data"))      # input data folder (not redistributed)
+OUT_DIR = _Path(_os.environ.get("BAMAKO_OUT", "outputs"))     # output folder
+
 import os
 import logging
 import warnings
@@ -55,8 +60,8 @@ logging.basicConfig(level=logging.INFO,
 warnings.filterwarnings('ignore')
 
 # ---- Paths ----------------------------------------------------------------
-INPUT_FILE    = r"C:\Users\ADAMA KONATE\Downloads\Donnes\Validations.xls"
-OUTPUT_FOLDER = r"C:\Users\ADAMA KONATE\Downloads\Donnes\LST_Validation_Outputs"
+INPUT_FILE    = str(DATA_DIR / "Validations.xls")
+OUTPUT_FOLDER = str(OUT_DIR / "LST_Validation_Outputs")
 os.makedirs(OUTPUT_FOLDER, exist_ok=True)
 
 YEARS = ['2014', '2018', '2024']

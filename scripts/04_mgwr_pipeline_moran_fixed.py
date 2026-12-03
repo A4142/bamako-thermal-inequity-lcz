@@ -25,6 +25,11 @@ FIXES v5.4:
 ================================================================================
 """
 
+import os as _os
+from pathlib import Path as _Path
+DATA_DIR = _Path(_os.environ.get("BAMAKO_DATA", "data"))      # input data folder (not redistributed)
+OUT_DIR = _Path(_os.environ.get("BAMAKO_OUT", "outputs"))     # output folder
+
 import os
 import logging
 import warnings
@@ -65,9 +70,9 @@ plt.rcParams.update({
 logging.basicConfig(level=logging.INFO, format='%(levelname)s: %(message)s')
 warnings.filterwarnings('ignore')
 
-FILE_PATH        = r"C:\Users\ADAMA KONATE\Downloads\Donnes\Rands.xls"
-SHAPEFILE_PATH   = r"C:\Users\ADAMA KONATE\Desktop\New folder (3)\Bamako_Project\Limite_Bamako.shp"
-OUTPUT_FOLDER    = r"C:\Users\ADAMA KONATE\Downloads\Donnes\Publication_Final_MGWR"
+FILE_PATH        = str(DATA_DIR / "Rands.xls")
+SHAPEFILE_PATH   = str(DATA_DIR / "Limite_Bamako.shp")
+OUTPUT_FOLDER    = str(OUT_DIR / "Publication_Final_MGWR")
 
 CORE_FEATURES    = ['NDVI', 'MNDWI', 'Albedo', 'Slope', 'Dist_Water',
                     'NDBI', 'PD', 'NTL', 'Ta', 'Wind']
