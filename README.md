@@ -129,8 +129,8 @@ use the cluster-level values.
 
 ## Citation
 
-See `CITATION.cff`. Each release is archived on Zenodo with its own DOI; the concept DOI always resolves
-to the latest version.
+See `CITATION.cff`. Each release is archived on Zenodo with its own DOI; the concept DOI
+[10.5281/zenodo.24373983](https://doi.org/10.5281/zenodo.24373983) always resolves to the latest version.
 
 ## License
 
