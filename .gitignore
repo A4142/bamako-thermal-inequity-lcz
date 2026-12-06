@@ -227,3 +227,8 @@ res.pkl
 outputs/
 data/*
 !data/README.md
+!data/lcz_sites/
+# never commit DHS cluster tables, wherever they are
+Cluster_Vulnerability_Results*.csv
+*.DTA
+*.dta

@@ -1,12 +1,27 @@
 {
   "title": "Bamako Thermal Inequity — LCZ / LST / DHS Pipeline",
   "upload_type": "software",
-  "description": "Python pipeline and derived outputs for the multi-date analysis of Local Climate Zones, land surface temperature and DHS-based heat vulnerability (CHVI) in Bamako, Mali (2014, 2018, 2024). Release v1.0.4 adds LST and SUHII statistics on the final LCZ maps (Tables 2-3, A.12), corrected trajectory statistics (Table A.13) and the figure scripts; v1.0.3 added reconciled LCZ areas and transition matrices and correctly oriented SVI, TSI and CHVI surfaces. DHS microdata and cluster coordinates are not redistributed.",
+  "description": "Code, training data and derived results for the multi-date analysis of Local Climate Zones (LCZ), land surface temperature and DHS-based heat vulnerability (CHVI) in Bamako, Mali (2014, 2018, 2024). Release v2.0.0 uses the LCZ maps v3: Earth Engine random-forest classification with seasonal composites, texture and context features, balanced training and validation in 76 held-out neighbourhoods (16 classes incl. the local subclass LCZ 7_F). It adds the Earth Engine scripts, the interpreted training and validation sites, map post-processing and accuracy assessment, all analyses re-run on the v3 maps (LST/SUHII by LCZ, transitions, CHVI by LCZ, MGWR and XGBoost-SHAP by class) and the decomposition of thermal inequality (concentration index). DHS microdata and cluster coordinates are not redistributed.",
   "creators": [
-    {"name": "Konate, Adama", "affiliation": "Wuhan University of Technology"},
-    {"name": "Zhou, Xilin", "affiliation": "Wuhan University of Technology"}
+    {
+      "name": "Konate, Adama",
+      "affiliation": "Wuhan University of Technology"
+    },
+    {
+      "name": "Zhou, Xilin",
+      "affiliation": "Wuhan University of Technology"
+    }
   ],
   "license": "MIT",
-  "version": "1.0.4",
-  "keywords": ["local climate zones", "land surface temperature", "heat vulnerability", "DHS", "Bamako", "Mali"]
+  "version": "2.0.0",
+  "keywords": [
+    "local climate zones",
+    "land surface temperature",
+    "heat vulnerability",
+    "DHS",
+    "Bamako",
+    "Mali",
+    "Google Earth Engine",
+    "concentration index"
+  ]
 }

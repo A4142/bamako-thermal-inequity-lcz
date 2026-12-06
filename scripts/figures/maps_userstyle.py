@@ -1,5 +1,6 @@
-"""Redraw Fig 16 and Fig A.3 (c, d) in the user's original map style from the corrected rasters
-(correct north-up orientation). Inputs: final LCZ 2024 raster, interpolated CHVI/SVI surfaces, CHVI classes."""
+"""Fig. 16 and Fig. A.3 (c, d) in the authors' map style (north-up, WGS84). Inputs: final v3 LCZ 2024 map ($BAMAKO_LCZ,
+default results/lcz_v3), interpolated CHVI/SVI surfaces ($BAMAKO_RASTERS, default results/rasters), Mali adm3 boundaries
+($BAMAKO_DATA). Output folder: $BAMAKO_OUT. Also imported by fig07_lcz_maps_v3.py and suhii_maps.py."""
 import numpy as np, rasterio, geopandas as gpd, matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -9,12 +10,14 @@ from matplotlib import font_manager as fm
 from rasterio.warp import calculate_default_transform, reproject, Resampling
 from PIL import Image
 for f in ('LiberationSerif-Bold.ttf', 'LiberationSerif-Regular.ttf'):
-    fm.fontManager.addfont('/usr/share/fonts/truetype/liberation/' + f)
-plt.rcParams['font.family'] = 'Liberation Serif'
+    try: fm.fontManager.addfont('/usr/share/fonts/truetype/liberation/' + f)
+    except Exception: pass
+plt.rcParams['font.family'] = ['Liberation Serif', 'DejaVu Serif']
 
 import os
 OUT = os.environ.get('BAMAKO_OUT', '.')
-D = os.path.join(os.environ.get('BAMAKO_OUT', 'results'), 'rasters') + '/'  # outputs of scripts 10 and 11
+D = os.environ.get('BAMAKO_RASTERS', os.path.join('results', 'rasters')) + '/'  # CHVI/SVI surfaces (script 11)
+LCZD = os.environ.get('BAMAKO_LCZ', os.path.join('results', 'lcz_v3')) + '/'  # final v3 LCZ maps (script 13)
 ADM = os.path.join(os.environ.get('BAMAKO_DATA', 'data'), 'mli_admbnda_adm3_1m_gov_20211110b.shp')  # OCHA COD-AB Mali adm3
 X0, X1, Y0, Y1 = -8.122, -7.868, 12.478, 12.728
 adm = gpd.read_file(ADM).to_crs(4326).cx[X0:X1, Y0:Y1]
@@ -81,7 +84,7 @@ LCZ_STYLE = [  # code, label, colour (user's legend colours; others WUDAPT)
     (1, 'LCZ 3', '#ff0000'), (2, 'LCZ 3$_7$', '#ff7f00'), (6, 'LCZ 7', '#cddc00'), (7, 'LCZ 9', '#f9c6b4'),
     (10, 'LCZ B', '#00aa00'), (12, 'LCZ D', '#b9db79'), (13, 'LCZ E', '#8c8c8c'), (14, 'LCZ F', '#fbf3b0'),
     (15, 'LCZ G', '#6a6aff'), (3, 'LCZ 5', '#ff6600'), (4, 'LCZ 5$_6$', '#ffa060'), (5, 'LCZ 6', '#ff9955'),
-    (8, 'LCZ 10', '#555555'), (9, 'LCZ A', '#006a00'), (11, 'LCZ C', '#648525')]
+    (8, 'LCZ 10', '#555555'), (9, 'LCZ A', '#006a00'), (11, 'LCZ C', '#648525'), (16, 'LCZ 7$_F$', '#c8a165')]
 
 def lcz_rgba(a):
     rgba = np.zeros(a.shape + (4,))
@@ -100,7 +103,7 @@ def title_box(fig, x, y, w, h, text, fc, ec):
     fig.text(x + w / 2, y + h / 2, text, ha='center', va='center', fontsize=15, weight='bold', linespacing=1.15)
 
 def fig16(out):
-    lcz, el = to4326(D + 'Bamako_LCZ_2024_final_r5_bclean_commongrid.tif', categorical=True)
+    lcz, el = to4326(LCZD + 'Bamako_LCZv3_2024_final_r5_bclean_commongrid.tif', categorical=True)
     chvi, ec = to4326(D + 'CHVI_2024_500m_interp.tif'); svi, es = to4326(D + 'SVI_2024_500m_interp.tif')
     fig = plt.figure(figsize=(13.6, 6.6))
     cols = [('#bdd7ee', '#5b9bd5', 'LCZ Susceptible\n(Potential Thermal Exposure)'),
@@ -122,13 +125,13 @@ def fig16(out):
         fig.patches.append(matplotlib.patches.FancyArrow(x - d * 0.009, 0.52, d * 0.012, 0, width=0.018, head_width=0.04,
                            head_length=0.008, transform=fig.transFigure, fc=col, ec=col))
     # LCZ legend (classes present in the 2024 map with >= 1 km2)
-    present = [(c, l, col) for c, l, col in LCZ_STYLE if (lcz == c).sum() * (100 if False else 1) > 0]
-    areas = {1: 84.50, 2: 44.57, 7: 180.47, 10: 15.41, 12: 4.81, 13: 16.36, 14: 430.51, 15: 31.99, 5: 1.48, 9: 1.35}
-    keep = [s for s in LCZ_STYLE if areas.get(s[0], 0) >= 1]
+    with rasterio.open(LCZD + 'Bamako_LCZv3_2024_final_r5_bclean_commongrid.tif') as s30:
+        km2 = np.bincount(s30.read(1).ravel(), minlength=17) * 30 * 30 / 1e6
+    keep = [s for s in LCZ_STYLE if km2[s[0]] >= 1]
     for k, (c, l, col) in enumerate(keep):
-        cx = 0.012 + (k % 5) * 0.064; cy = 0.105 - (k // 5) * 0.06
-        fig.patches.append(Rectangle((cx, cy), 0.02, 0.035, transform=fig.transFigure, fc=col, ec='#666666', lw=0.4))
-        fig.text(cx + 0.024, cy + 0.017, l, va='center', fontsize=11.5, weight='bold')
+        cx = 0.012 + (k % 5) * 0.064; cy = 0.112 - (k // 5) * 0.046
+        fig.patches.append(Rectangle((cx, cy), 0.018, 0.03, transform=fig.transFigure, fc=col, ec='#666666', lw=0.4))
+        fig.text(cx + 0.022, cy + 0.015, l, va='center', fontsize=10.5, weight='bold')
     for im, x0, v in ((im1, 0.35, chvi), (im2, 0.69, svi)):
         cax = fig.add_axes([x0, 0.11, 0.295, 0.025]); cb = fig.colorbar(im, cax=cax, orientation='horizontal')
         cb.set_ticks([]); cb.outline.set_linewidth(0.4)
@@ -152,7 +155,7 @@ def figA3_bottom(out, width_px, height_px):
     fig.savefig(out, dpi=100, facecolor='white')
 
 if __name__ == '__main__':
-    fig16(os.path.join(OUT, 'Fig16_LCZ_CHVI_SVI_2024.png'))
+    fig16(os.path.join(OUT, 'Fig16_LCZ_CHVI_SVI_2024_v3.png'))
     top = Image.open(os.path.join(os.environ.get('BAMAKO_DATA', 'data'), 'FigA3_panels_ab.png')).convert('RGB')  # author's LST panels (a, b)
     W, H = top.size
     figA3_bottom(os.path.join(OUT, '_a3_bottom.png'), W, 560)

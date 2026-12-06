@@ -5,8 +5,8 @@ from matplotlib.patches import Rectangle
 plt.rcParams.update({'font.family':'Liberation Serif','font.size':10,'mathtext.fontset':'stix'})
 res=pd.read_pickle('res.pkl')
 cmap=plt.get_cmap('Greens'); vmin,vmax=0.1,0.85
-def lab(k): return 'LCZ 3$_7$' if k=='LCZ37' else k.replace('LCZ','LCZ ')
-ORDER=['LCZF','LCZE','LCZ3','LCZ37','LCZ9','LCZD','LCZB','LCZG']
+def lab(k): return {'LCZ37':'LCZ 3$_7$','LCZ7F':'LCZ 7$_F$'}.get(k,k.replace('LCZ','LCZ '))
+ORDER=['LCZ7F','LCZF','LCZE','LCZ3','LCZ37','LCZ6','LCZ9','LCZD','LCZB','LCZG']
 RAD=[250,500,1000,1500,2000]
 fig,axs=plt.subplots(2,2,figsize=(11,8.6),gridspec_kw=dict(hspace=0.35,wspace=0.42))
 out=[]

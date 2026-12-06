@@ -4,8 +4,18 @@ sys.argv=['x']
 import os
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'maps_userstyle.py')).read().split("if __name__ == '__main__':")[0])
 from matplotlib.colors import ListedColormap, BoundaryNorm, LinearSegmentedColormap
-# LCZ D medians: 2014 and 2024 from Table 3 (script 12); 2018 = median of LCZ D on the 30 m 2018 raster
-REF={2014:33.48,2018:52.06,2024:37.32}
+# Reference = median LST of the LCZ D cells of the final v3 map of the same year (30 m LST resampled to the LCZ grid)
+from rasterio.warp import reproject as _rp, Resampling as _Rs
+def lczD_median(y):
+    with rasterio.open(LCZD + f'Bamako_LCZv3_{y}_final_r5_bclean_commongrid.tif') as l:
+        lz, tr, crs = l.read(1), l.transform, l.crs
+    with rasterio.open(os.path.join(os.environ.get('BAMAKO_DATA', 'data'), f'Bamako_LST_{y}_30m_UTM29N.tif')) as s_:
+        g = np.full(lz.shape, np.nan, 'float32')
+        _rp(s_.read(1).astype('float32'), g, src_transform=s_.transform, src_crs=s_.crs, src_nodata=s_.nodata,
+            dst_transform=tr, dst_crs=crs, dst_nodata=np.nan, resampling=_Rs.nearest)
+    return float(np.nanmedian(g[lz == 12]))
+REF = {y: round(lczD_median(y), 2) for y in (2014, 2018, 2024)}
+print('LCZ D reference medians (degC):', REF)
 def suhii(y):
     a,e=to4326(os.path.join(os.environ.get('BAMAKO_DATA', 'data'), f'Bamako_LST_{y}_30m_UTM29N.tif'))
     return a-REF[y],e
@@ -31,5 +41,5 @@ def three(out, classed):
         cax=fig.add_axes([0.3,0.12,0.4,0.035]); cb=fig.colorbar(im,cax=cax,orientation='horizontal',extend='both')
         cb.set_label('SUHII (°C), LST − median LST of LCZ D',fontsize=12,weight='bold'); cb.ax.tick_params(labelsize=11)
     fig.savefig(out,dpi=200,facecolor='white')
-three(os.path.join(OUT, 'Fig12_SUHII_classes.png'),True)
-three(os.path.join(OUT, 'FigA1_SUHII_continuous.png'),False)
+three(os.path.join(OUT, 'Fig12_SUHII_classes_v3.png'),True)
+three(os.path.join(OUT, 'FigA1_SUHII_continuous_v3.png'),False)

@@ -1,39 +1,57 @@
 # bamako-thermal-inequity-lcz
 
-Python pipeline for the multi-date analysis of Local Climate Zones (LCZ), land surface
-temperature (LST) and DHS-based socio-economic vulnerability in Bamako, Mali
-(2014, 2018, 2024): LCZ post-processing and transitions, Landsat–MODIS LST comparison,
-MGWR, XGBoost–SHAP, and the Composite Heat Vulnerability Index (CHVI).
+Code, training data and derived results for the multi-date analysis of Local Climate Zones (LCZ),
+land surface temperature (LST) and DHS-based heat vulnerability in Bamako, Mali (2014, 2018, 2024):
+Earth Engine LCZ classification, map post-processing and accuracy assessment, LST and SUHII by LCZ,
+LCZ transitions, Landsat–MODIS LST comparison, MGWR, XGBoost–SHAP, the Composite Heat
+Vulnerability Index (CHVI) and the decomposition of thermal inequality (concentration index).
 
 Companion code of: Konate, A., Zhou, X. *Spatiotemporal evolution of thermal inequity and informal
 settlements in expanding West African cities: an empirical study of Bamako, Mali*
-(manuscript under review, *Urban Climate*).
+(manuscript under review, *Urban Climate*), and of the first author's master's thesis
+(Wuhan University of Technology).
+
+**Release v2.0.0** uses the LCZ maps v3 (December 2026): 16 classes including the local subclass
+LCZ 7_F (lightweight low-rise compounds on exposed soil), balanced training, and validation in
+76 held-out neighbourhoods. Results of v1.0.4 are kept in `results/legacy_v1.0.4/`.
 
 ## Repository structure
 
 ```
-scripts/                       analysis scripts, numbered in run order
-  01_chvi_workflow.py          DHS indicators, buffer extraction, SVI / TSI / CHVI at clusters
-  02_landsat_modis_validation.py   Landsat vs MODIS LST comparison (Fig. 8)
-  03_xgboost_shap_spatial.py   XGBoost–SHAP (original version)
-  03b_xgboost_shap_validated.py    validated XGBoost–SHAP: random and spatial-block CV (Fig. 14, Table A.6)
-  04_mgwr_pipeline_moran_fixed.py  MGWR with corrected residual Moran's I (Fig. 13, Tables A.8–A.10)
-  05_lcz_trajectory_drivers.py LCZ trajectory drivers (original version; Table A.13 now from script 12)
-  06_chvi_500m_bootstrap_buffer_sensitivity.py  CHVI by LCZ: bootstrap CIs, weights, buffers (Table A.7)
-  07_fig_A2_chvi_robustness.py     Fig. A.2
-  08_fig_A5_buffer_sensitivity.py  Fig. A.5
-  09_fig15_correlations_500m.py    Fig. 15
-  10_lcz_common_grid_filter_transitions.py  common grid, majority filter, boundary cleaning,
-                               class areas and full-raster transition matrices (Fig. 10b–d, Tables A.5, A.15)
-  11_svi_tsi_chvi_surfaces.py  interpolated SVI / TSI / CHVI GeoTIFFs (Fig. 16, Fig. A.3c–d)
-  12_lst_suhii_by_lcz_and_trajectories.py  LST and SUHII by final LCZ (Tables 2–3), hybrid subclasses
-                               (Table A.12), ΔLST by trajectory and Kruskal–Wallis (Table A.13, Fig. 10a)
-  figures/                     map and diagram scripts: Fig. 4, Fig. 12 / A.1 (SUHII), Fig. 16, Fig. A.3c–d
-  legacy/                      superseded versions kept for traceability
+gee/
+  lcz_v3_classification.js          Earth Engine random-forest LCZ classification (one run per year)
+  ghsl_height_by_lcz_v3.js          GHS-BUILT-H mean height by LCZ class (2018)
+data/
+  lcz_sites/                        interpreted training/validation sites, validation neighbourhoods,
+                                    common 30 m valid mask (see data/README.md)
+scripts/                            Python, numbered in run order
+  01_chvi_workflow.py               DHS indicators, buffer extraction, SVI / TSI / CHVI at clusters
+  02_landsat_modis_validation.py    Landsat vs MODIS LST comparison (Fig. 8)
+  03b_xgboost_shap_validated.py     validated XGBoost–SHAP: random and spatial-block CV
+  03c_xgboost_shap_LCZv3.py         same, class-specific models on the v3 classes (Fig. 14, Table A.6)
+  04_mgwr_pipeline_moran_fixed.py   MGWR with residual Moran's I (Fig. 13)
+  05_lcz_trajectory_drivers.py      LCZ trajectory drivers (original version)
+  06_chvi_500m_bootstrap_buffer_sensitivity.py   CHVI by LCZ: bootstrap CIs, weights, buffers (Table A.7)
+  07_fig_A2_chvi_robustness.py      Fig. A.2
+  08_fig_A5_buffer_sensitivity.py   Fig. A.5
+  09_fig15_correlations_500m.py     Fig. 15
+  11_svi_tsi_chvi_surfaces.py       interpolated SVI / TSI / CHVI GeoTIFFs (Fig. 16, Fig. A.3c–d)
+  13_lcz_v3_postprocess_accuracy.py common grid, majority filter (r = 5), boundary cleaning, accuracy
+                                    (cell and site level, PA/UA/F1, confusion matrices), class areas (Table A.5)
+  14_lcz_v3_downstream.py           LST/SUHII by LCZ (Tables 2–3), transitions (Fig. 10), trajectories
+                                    (Table A.13), CHVI by LCZ, Q3 concentration-index decomposition (Table A.16)
+  15_chvi_cluster_lcz_v3.py         v3 LCZ of each DHS cluster at 250–2,000 m, input of scripts 06–08
+  16_mgwr_by_lcz_v3.py              MGWR local results summarised by v3 class (Tables A.8–A.10)
+  lcz_filters.py                    majority filter and boundary cleaning used by script 13
+  figures/                          Fig. 4, Fig. 7, Fig. 12 / A.1 (SUHII), Fig. 16, Fig. A.3c–d
+  legacy/                           superseded scripts (v1 maps: 03, 10, 12; unused local RF variant)
 results/
-  revision_2026-12/            derived tables cited in the manuscript
-  rasters/                     final LCZ maps and SVI / TSI / CHVI surfaces (GeoTIFF, EPSG:32629)
-data/                          place input data here (not distributed, see below)
+  lcz_v3/                           final and unfiltered v3 LCZ maps (GeoTIFF, EPSG:32629, 30 m),
+                                    raw Earth Engine outputs, accuracy, confusion matrices, class areas
+  tables_v3/                        all tables of the manuscript computed on the v3 maps
+  figures_v3/                       figures of the manuscript (PNG)
+  rasters/                          SVI / TSI / CHVI surfaces 2018 and 2024, extrapolation masks
+  legacy_v1.0.4/                    v1 LCZ maps and tables of release v1.0.4
 ```
 
 ## Installation
@@ -43,22 +61,49 @@ python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\
 pip install -r requirements.txt
 ```
 
-## Running
+## Workflow (v2.0.0)
 
-Input paths are read from two environment variables (defaults in brackets):
-`BAMAKO_DATA` — input data folder [`data/`]; `BAMAKO_OUT` — output folder [`outputs/`].
-Scripts 03b, 10, 11 and 12 take their paths as command-line arguments (see each file header):
+1. **Classification (Earth Engine).** Open `gee/lcz_v3_classification.js` in the Code Editor, set `YEAR`,
+   paste the content of `data/lcz_sites/S_<YEAR>.json` as `var S = ...;`, run and export `LCZ_<YEAR>_v3`.
+   Landsat 8–9 C2 L2 annual, dry-season (Nov–Apr) and wet-season (Jul–Oct) medians, 10th/90th percentiles,
+   GLCM texture, 60 m and 150 m focal statistics; random forest (300 trees, seed 42), at most 700
+   training pixels per class. The exports used in the paper are in `results/lcz_v3/raw_gee/`.
+2. **Post-processing and accuracy.**
+   ```bash
+   python scripts/13_lcz_v3_postprocess_accuracy.py results/lcz_v3/raw_gee \
+          data/lcz_sites/common_valid_mask.tif data/lcz_sites results/lcz_v3
+   ```
+3. **Analyses on the v3 maps** (inputs not distributed: see `data/README.md`).
+   ```bash
+   python scripts/14_lcz_v3_downstream.py results/lcz_v3 data data/Rands.xls \
+          data/Cluster_Vulnerability_Results.csv data/Cluster_Vulnerability_Results_2024.csv results/tables_v3
+   python scripts/15_chvi_cluster_lcz_v3.py results/lcz_v3 data/Cluster_Vulnerability_Results.csv \
+          data/Cluster_Vulnerability_Results_2024.csv private_chvi_v3
+   cd private_chvi_v3 && python ../scripts/06_chvi_500m_bootstrap_buffer_sensitivity.py \
+          && python ../scripts/07_fig_A2_chvi_robustness.py && python ../scripts/08_fig_A5_buffer_sensitivity.py && cd ..
+   python scripts/03c_xgboost_shap_LCZv3.py data/Rands.xls results/tables_v3/xgb
+   python scripts/16_mgwr_by_lcz_v3.py data results/lcz_v3 results/tables_v3
+   ```
+4. **Figures.** `BAMAKO_DATA=data BAMAKO_OUT=results/figures_v3 python scripts/figures/fig07_lcz_maps_v3.py`
+   (likewise `suhii_maps.py` for Fig. 12 / A.1 and `maps_userstyle.py` for Fig. 16). `BAMAKO_LCZ` and
+   `BAMAKO_RASTERS` override the default map folders `results/lcz_v3` and `results/rasters`.
 
-```bash
-python scripts/10_lcz_common_grid_filter_transitions.py data/lcz results/lcz
-python scripts/11_svi_tsi_chvi_surfaces.py data/Cluster_Vulnerability_Results.csv \
-       data/Cluster_Vulnerability_Results_2024.csv \
-       results/lcz/Bamako_LCZ_2014_final_r5_bclean_commongrid.tif results/rasters
-python scripts/12_lst_suhii_by_lcz_and_trajectories.py results/rasters data/lst data/Rands.xls \
-       results/revision_2026-12
-```
+Every table in `results/tables_v3` and `results/lcz_v3` was regenerated with these commands and matches the
+values reported in the manuscript.
 
-Scripts 06–09 are run from the folder that holds the two DHS cluster tables.
+## LCZ maps v3
+
+Class codes: 1 LCZ 3, 2 LCZ 3₇, 3 LCZ 5, 4 LCZ 5₆, 5 LCZ 6, 6 LCZ 7, 7 LCZ 9, 8 LCZ 10, 9 A, 10 B,
+11 C, 12 D, 13 E, 14 F, 15 G, 16 LCZ 7_F; 0 = outside the common grid.
+
+| Final maps | 2014 | 2018 | 2024 |
+|---|---|---|---|
+| Validation sites (neighbourhoods held out) | 62 | 121 | 80 |
+| Overall accuracy, site level (%) | 56.5 | 65.3 | 63.7 |
+| Cohen's κ, site level | 0.507 | 0.598 | 0.571 |
+| Built / natural agreement, cell level (%) | 91.5 | 95.8 | 97.0 |
+
+Full figures: `results/lcz_v3/LCZv3_accuracy_summary.csv` and `LCZv3_accuracy_by_class_final.csv`.
 
 ## Index definitions
 
@@ -67,29 +112,25 @@ Cluster level, 500 m buffers, min–max rescaling across the clusters of one yea
 * SVI  = [(1 − Wealth_norm) + Age_norm + Housing_norm] / 3   (Eq. 1; wealth enters as deprivation)
 * TSI  = minmax(LST_norm + NDBI_norm − NDVI_norm)              (Eq. 3)
 * CHVI = (SVI + TSI) / 2                                       (Eq. 4)
+* Thermal inequality (Q3): generalized concentration index of LST over the SVI rank,
+  GC = 2 cov(LST, R), decomposed after Wagstaff et al. (2003); bootstrap CIs (2,000 resamples).
 
-Interpolated surfaces (script 11, `results/rasters/`) are display aids only. Cubic
-interpolation is not range-preserving; values beyond the cluster range are interpolation
-overshoot, and cells outside the clusters' convex hull are nearest-neighbour extrapolation
-(`Extrapolation_mask_YYYY.tif`). All reported statistics use the cluster-level values.
-
-## LCZ post-processing (script 10)
-
-Unfiltered random-forest maps → one 30 m grid (2014 grid; 2024 resampled by nearest
-neighbour) → common valid mask (904,001 cells, 812.17 km²) → circular focal-majority filter
-(radius 5 cells) → one-cell two-way boundary cleaning → class areas and full-raster
-cross-tabulation. Row and column totals of every transition matrix equal the class areas.
+Interpolated surfaces (script 11, `results/rasters/`) are display aids only; all reported statistics
+use the cluster-level values.
 
 ## Data availability
 
 * Landsat 8–9 Collection 2, MODIS MOD11A1, WorldPop, VIIRS, TerraClimate, SRTM, HydroRIVERS,
   GHS-BUILT-H and Dynamic World are public (see the manuscript, Table 1).
+* The interpreted LCZ sites and the validation neighbourhoods are in `data/lcz_sites/`.
 * DHS household records and DHS cluster coordinates are **not redistributed** (DHS Program
-  terms of use); request them at https://dhsprogram.com. Scripts 01, 06–09 and 11 need them.
+  terms of use); request them at https://dhsprogram.com. Scripts 01, 06–09, 11, 14 and 15 need them.
+  Only aggregated results (by LCZ class) are published here.
 
 ## Citation
 
-See `CITATION.cff`. Archived on Zenodo (each release has its own DOI).
+See `CITATION.cff`. Each release is archived on Zenodo with its own DOI; the concept DOI always resolves
+to the latest version.
 
 ## License
 

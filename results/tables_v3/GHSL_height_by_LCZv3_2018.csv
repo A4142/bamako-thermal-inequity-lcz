@@ -1,0 +1,19 @@
+code,LCZ,n_cells_30m,GHS_BUILT_H_mean_m,GHS_BUILT_H_sd_m
+1,LCZ 3,69203,8.15,1.76
+2,LCZ 3_7,44344,7.98,1.79
+3,LCZ 5,3094,9.94,2.52
+4,LCZ 5_6,798,5.90,2.13
+5,LCZ 6,20525,7.56,2.49
+6,LCZ 7,206,6.63,1.05
+7,LCZ 9,300,3.61,2.56
+8,LCZ 10,5549,7.09,3.53
+9,LCZ A,16800,1.75,2.32
+10,LCZ B,73720,1.65,1.60
+11,LCZ C,62745,0.55,1.40
+12,LCZ D,154140,0.86,1.52
+13,LCZ E,7077,1.37,2.24
+14,LCZ F,227252,2.68,2.41
+15,LCZ G,28611,0.38,1.18
+16,LCZ 7_F,190568,7.17,2.32
+# Source: JRC/GHSL/P2023A/GHS_BUILT_H/2018 (100 m) sampled at 30 m (EPSG:32629) in Google Earth Engine over the study rectangle,
+# grouped by the 2018 v3 random-forest LCZ map smoothed with a circular modal filter (radius 5 pixels). Computed 2026-12-06.

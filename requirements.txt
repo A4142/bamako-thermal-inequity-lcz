@@ -2,8 +2,10 @@ pandas
 numpy
 geopandas
 shapely
+pyproj
 matplotlib
 seaborn
+pillow
 scipy
 scikit-learn
 openpyxl

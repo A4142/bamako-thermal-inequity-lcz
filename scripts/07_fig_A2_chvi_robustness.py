@@ -4,7 +4,7 @@ matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 plt.rcParams.update({'font.family':'Liberation Serif','font.size':11,'mathtext.fontset':'stix'})
 res=pd.read_pickle('res.pkl')
-def lab(k): s=k.replace('LCZ','LCZ '); return 'LCZ 3$_7$' if k=='LCZ37' else s
+def lab(k): s=k.replace('LCZ','LCZ '); return {'LCZ37':'LCZ 3$_7$','LCZ7F':'LCZ 7$_F$','LCZ56':'LCZ 5$_6$'}.get(k,s)
 fig,axs=plt.subplots(2,2,figsize=(10,8.0))
 C={'Equal':('#1f77d4','o'),'TSI_dominant':('#f26b2a','^'),'SVI_dominant':('#10b38a','s'),'PCA':('#f0a30a','D')}
 for row,(y,pa,pb) in enumerate((('2018','(a)','(b)'),('2024','(c)','(d)'))):

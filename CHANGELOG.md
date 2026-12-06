@@ -1,5 +1,39 @@
 # Changelog
 
+## v2.0.0 — 2026-12-06 (LCZ maps v3; manuscript FINAL_v11 and thesis FINAL_v4)
+
+### Added
+- `gee/lcz_v3_classification.js` — Earth Engine classification actually used for the maps: Landsat 8–9 C2 L2
+  annual, dry- and wet-season medians, 10th/90th percentiles, GLCM texture, 60/150 m focal statistics; random
+  forest (300 trees, seed 42) with balanced training (≤ 700 pixels per class); 16 classes incl. LCZ 7_F.
+- `gee/ghsl_height_by_lcz_v3.js` — GHS-BUILT-H mean building height by v3 class (2018).
+- `data/lcz_sites/` — interpreted training/validation sites for 2014 (236), 2018 (368) and 2024 (326), the
+  76 held-out validation neighbourhoods and the common 30 m valid mask.
+- `scripts/13_lcz_v3_postprocess_accuracy.py` — common grid, majority filter r = 5, boundary cleaning;
+  cell- and site-level OA, κ, OA_urban, built/natural OA, OA with LCZ 3 and 3₇ merged; PA/UA/F1; confusion
+  matrices; class areas; filter-radius table (Table A.15).
+- `scripts/14_lcz_v3_downstream.py` — LST/SUHII by LCZ (Tables 2–3), subclass statistics (Table A.12),
+  areas and transition matrices (Fig. 10), ΔLST by trajectory (Table A.13), fate of LCZ 7_F, CHVI by LCZ
+  with bootstrap CIs, Q3 concentration-index decomposition, individual and grouped (Table A.16), CHVI OLS.
+- `scripts/15_chvi_cluster_lcz_v3.py` — v3 class of each DHS cluster at 250–2,000 m (input of 06–08).
+- `scripts/16_mgwr_by_lcz_v3.py` — MGWR local results by v3 class (Tables A.8–A.10).
+- `scripts/03c_xgboost_shap_LCZv3.py` — class-specific XGBoost–SHAP models on the v3 classes.
+- `scripts/figures/fig07_lcz_maps_v3.py` — Fig. 7.
+- `results/lcz_v3/`, `results/tables_v3/`, `results/figures_v3/` — maps, tables and figures of the
+  manuscript; each was regenerated from the scripts and matches the reported values.
+
+### Changed
+- Fig. 12 / A.1: the LCZ D reference medians are computed from the v3 maps at run time.
+- Fig. 16, A.2, A.5: LCZ 7_F (and LCZ 5₆) labels and colours.
+- `requirements.txt`: adds pyproj and pillow.
+- `.gitignore`: DHS cluster tables and DHS recodes are never committed.
+
+### Moved to legacy
+- `scripts/03_xgboost_shap_spatial.py`, `10_lcz_common_grid_filter_transitions.py` and
+  `12_lst_suhii_by_lcz_and_trajectories.py` (v1 maps) → `scripts/legacy/`; an unused local random-forest
+  variant → `scripts/legacy/13_lcz_v2_local_rf_unused.py`.
+- v1 LCZ maps and the v1.0.4 tables → `results/legacy_v1.0.4/`.
+
 ## v1.0.4 — 2026-12-04 (final manuscript and thesis)
 
 ### Added
