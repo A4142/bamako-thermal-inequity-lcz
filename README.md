@@ -37,7 +37,7 @@ scripts/                            Python, numbered in run order
   09_fig15_correlations_500m.py     Fig. 15
   11_svi_tsi_chvi_surfaces.py       interpolated SVI / TSI / CHVI GeoTIFFs (Fig. 16, Fig. A.3c–d)
   13_lcz_v3_postprocess_accuracy.py common grid, majority filter (r = 5), boundary cleaning, accuracy
-                                    (cell and site level, PA/UA/F1, confusion matrices), class areas (Table A.5)
+                                    (Tables A.1–A.4), class areas (Table A.5), filter effect (Table A.15)
   14_lcz_v3_downstream.py           LST/SUHII by LCZ (Tables 2–3), transitions (Fig. 10), trajectories
                                     (Table A.13), CHVI by LCZ, Q3 concentration-index decomposition (Table A.16)
   15_chvi_cluster_lcz_v3.py         v3 LCZ of each DHS cluster at 250–2,000 m, input of scripts 06–08

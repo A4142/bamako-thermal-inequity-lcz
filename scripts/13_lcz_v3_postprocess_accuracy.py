@@ -19,6 +19,7 @@ Steps
   3. Accuracy at the validation sites (25 cells per site): cell level and site level (majority of the 25 cells), for
      the unfiltered and final maps: OA, Cohen's kappa, OA over built classes (OA_urban), built/natural OA (OA_bu) and
      OA with LCZ 3 and LCZ 3_7 merged; PA, UA and F1 per class and confusion matrices (final maps, cell level).
+  Tables A.1-A.4 (accuracy), A.5 (areas), A.15 (filter radius).
   4. Class areas (km2) of the final maps, and of the unfiltered maps and majority filters r = 3, 5, 7 (Table A.15).
 
 Usage
