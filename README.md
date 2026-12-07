@@ -32,10 +32,10 @@ scripts/                            Python, numbered in run order
   04_mgwr_pipeline_moran_fixed.py   MGWR with residual Moran's I (Fig. 13)
   05_lcz_trajectory_drivers.py      LCZ trajectory drivers (original version)
   06_chvi_500m_bootstrap_buffer_sensitivity.py   CHVI by LCZ: bootstrap CIs, weights, buffers (Table A.7)
-  07_fig_A2_chvi_robustness.py      Fig. A.2
-  08_fig_A5_buffer_sensitivity.py   Fig. A.5
+  07_fig_A2_chvi_robustness.py      Fig. S2
+  08_fig_A5_buffer_sensitivity.py   Fig. S5
   09_fig15_correlations_500m.py     Fig. 15
-  11_svi_tsi_chvi_surfaces.py       interpolated SVI / TSI / CHVI GeoTIFFs (Fig. 16, Fig. A.3c–d)
+  11_svi_tsi_chvi_surfaces.py       interpolated SVI / TSI / CHVI GeoTIFFs (Fig. 16, Fig. S3c–d)
   13_lcz_v3_postprocess_accuracy.py common grid, majority filter (r = 5), boundary cleaning, accuracy
                                     (Tables A.1–A.4), class areas (Table A.5), filter effect (Table A.15)
   14_lcz_v3_downstream.py           LST/SUHII by LCZ (Tables 2–3), transitions (Fig. 10), trajectories
@@ -43,7 +43,7 @@ scripts/                            Python, numbered in run order
   15_chvi_cluster_lcz_v3.py         v3 LCZ of each DHS cluster at 250–2,000 m, input of scripts 06–08
   16_mgwr_by_lcz_v3.py              MGWR local results summarised by v3 class (Tables A.8–A.10)
   lcz_filters.py                    majority filter and boundary cleaning used by script 13
-  figures/                          Fig. 4, Fig. 7, Fig. 12 / A.1 (SUHII), Fig. 16, Fig. A.3c–d
+  figures/                          Fig. 4, Fig. 7, Fig. 12 / S1 (SUHII), Fig. 16, Fig. S3c–d
   legacy/                           superseded scripts (v1 maps: 03, 10, 12; unused local RF variant)
 results/
   lcz_v3/                           final and unfiltered v3 LCZ maps (GeoTIFF, EPSG:32629, 30 m),
@@ -52,6 +52,8 @@ results/
   figures_v3/                       figures of the manuscript (PNG)
   rasters/                          SVI / TSI / CHVI surfaces 2018 and 2024, extrapolation masks
   legacy_v1.0.4/                    v1 LCZ maps and tables of release v1.0.4
+supplementary/
+  figures/                          Supplementary Figs. S1–S5 of the manuscript, with captions (README.md)
 ```
 
 ## Installation

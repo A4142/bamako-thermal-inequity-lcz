@@ -11,6 +11,6 @@ authors:
 repository-code: "https://github.com/A4142/bamako-thermal-inequity-lcz"
 license: MIT
 doi: "10.5281/zenodo.24373983"
-version: "2.0.0"
-date-released: "2026-12-06"
+version: "2.1.0"
+date-released: "2026-12-08"
 keywords: ["local climate zones", "land surface temperature", "heat vulnerability", "DHS", "Bamako", "Earth Engine", "concentration index"]

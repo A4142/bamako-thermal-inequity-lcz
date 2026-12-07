@@ -1,5 +1,17 @@
 # Changelog
 
+## v2.1.0 — 2026-12-08 (supplementary figures)
+
+### Added
+- `supplementary/figures/` — Supplementary Figs. S1–S5 (formerly appendix Figs. A.1–A.5 of the manuscript),
+  with their captions in `supplementary/figures/README.md`: continuous SUHII (S1), robustness of the CHVI
+  class ranking (S2), LST and CHVI with DHS cluster locations (S3), building height and built-area
+  probability (S4), CHVI buffer sensitivity (S5).
+
+### Changed
+- Figure references in `README.md` follow the new numbering (Fig. A.x → Fig. Sx). Code and results are
+  unchanged from v2.0.0.
+
 ## v2.0.0 — 2026-12-06 (LCZ maps v3; manuscript FINAL_v11 and thesis FINAL_v4)
 
 ### Added
